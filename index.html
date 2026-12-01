@@ -42,7 +42,7 @@
     .result-unit { display:block; margin-top:5px; color:#d1e6d2; font-size:clamp(18px,2vw,22px); font-weight:550; }
     .result-body { padding:25px 28px 28px; }
     .section-title { font-size:15px; color:var(--muted); font-weight:650; margin:0 0 13px; }
-    .table-scroll { overflow-x:auto; } .result-body table { width:100%; border-collapse:collapse; min-width:450px; font-variant-numeric:tabular-nums; }
+    .table-scroll { overflow-x:auto; } .result-body table { width:100%; border-collapse:collapse; min-width:620px; font-variant-numeric:tabular-nums; }
     .result-body th { text-align:right; font-size:13px; color:var(--muted); font-weight:600; padding:10px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
     .result-body th:first-child,.result-body td:first-child { text-align:left; padding-left:0; }
     .result-body td { text-align:right; padding:13px 8px; border-bottom:1px solid #edf1ea; font-size:15px; white-space:nowrap; }
@@ -142,7 +142,7 @@
       const yHa=yTree*density/1000, gHa=growth*density/1000;
       const yN=.8337*yHa, yK=1.4021*yHa, gN=4.3043*gHa, gK=2.3047*gHa;
       const values={'yield-tree':yTree,'yield-ha':yHa,'yield-n':yN,'yield-k':yK,'growth-tree':growth,'growth-ha':gHa,'growth-n':gN,'growth-k':gK,'sum-tree':yTree+growth,'sum-ha':yHa+gHa,'sum-n':yN+gN,'sum-k':yK+gK,'final-n':(yN+gN)*2.08,'final-k':(yK+gK)*1.64};
-      Object.entries(values).forEach(([id,v])=>put(id,v,id.endsWith('tree')?2:id.startsWith('final')?0:1));
+      Object.entries(values).forEach(([id,v])=>put(id,v,4));
       status.textContent=Math.abs(deviation)>100 ? 'Отклонение урожайности больше 100 %: невозможно!' : deviation>66.7 ? 'Отклонение урожайности выше 66,7 %: маловероятно.' : 'Расчёт обновляется при изменении исходных данных.';
       if(Math.abs(deviation)>100 || deviation>66.7) status.classList.add('warn');
     }
